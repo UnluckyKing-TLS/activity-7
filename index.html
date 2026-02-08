@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization with Chart.js - W3.5 Activity 7</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+
+    <div class="color-controls">
+    <div class="color-picker">
+        <label>Weather Chart Colors:</label>
+        <input type="color" id="tempColor" value="#4CAF50" title="Temperature Color">
+        <input type="color" id="humidityColor" value="#2196F3" title="Humidity Color">
+    </div>
+    <button id="saveColors" class="btn btn-primary">Save Colors</button>
+    <button id="resetColors" class="btn btn-secondary">Reset to Defaults</button>
+</div>
+    <div class="container">
+        <header>
+            <h1>📊 Data Visualization Dashboard</h1>
+            <p>Transforming API data into beautiful charts with Chart.js</p>
+        </header>
+
+        <div class="controls">
+            <button id="loadWeatherData" class="btn btn-primary">Load Weather Data</button>
+            <button id="loadStockData" class="btn btn-secondary">Load Stock Data</button>
+            <button id="loadUserData" class="btn btn-accent">Load User Analytics</button>
+            <button id="clearCharts" class="btn btn-danger">Clear All Charts</button>
+        </div>
+
+        <div class="status" id="status">
+            <span class="status-indicator">Ready</span>
+        </div>
+
+        <div class="charts-grid">
+            <!-- Line Chart for Weather Data -->
+            <div class="chart-container">
+                <h3>🌡️ Weather Trends</h3>
+                <div class="export-controls">
+                    <button id="downloadWeather" class="btn btn-export" title="Download chart as PNG">📥 Download</button>
+                    <label class="transparent-option">
+                        <input type="checkbox" id="transparentWeather"> Transparent BG
+                    </label>
+                </div>
+                <canvas id="weatherChart"></canvas>
+                <div class="chart-info">
+                    <small>Temperature data over the past week</small>
+                </div>
+            </div>
+
+            <!-- Bar Chart for Stock Data -->
+            <div class="chart-container">
+                <h3>Stock Prices</h3>
+                <div class="sort-controls">
+                    <button id="sortAZ" class="btn btn-sort active">A-Z</button>
+                    <button id="sortZA" class="btn btn-sort">Z-A</button>
+                    <button id="sortPrice" class="btn btn-sort">By Price</button>
+                </div>
+                <div class="export-controls">
+                    <button id="downloadStock" class="btn btn-export" title="Download chart as PNG">📥 Download</button>
+                    <label class="transparent-option">
+                        <input type="checkbox" id="transparentStock"> Transparent BG
+                    </label>
+                </div>
+                <canvas id="stockChart"></canvas>
+                <div class="chart-info">
+                    <small>Stock prices comparison</small>
+                </div>
+            </div>
+
+            <!-- Doughnut Chart for User Analytics -->
+            <div class="chart-container">
+                <h3>👥 User Analytics</h3>
+                <div class="filter-controls">
+                    <button id="toggleFilter15" class="btn btn-filter">Show >15% Only</button>
+                    <button id="toggleFilter5" class="btn btn-filter">Hide <5% Segments</button>
+                    <button id="resetFilters" class="btn btn-filter">Reset Filters</button>
+                </div>
+                <div class="export-controls">
+                    <button id="downloadUser" class="btn btn-export" title="Download chart as PNG">📥 Download</button>
+                    <label class="transparent-option">
+                        <input type="checkbox" id="transparentUser"> Transparent BG
+                    </label>
+                </div>
+                <canvas id="userChart"></canvas>
+                <div class="chart-info">
+                    <small>User activity breakdown - Click legend items to toggle visibility</small>
+                </div>
+            </div>
+
+            <!-- Radar Chart for Performance Metrics -->
+            <div class="chart-container">
+                <h3>⚡ Performance Metrics</h3>
+                <div class="export-controls">
+                    <button id="downloadPerformance" class="btn btn-export" title="Download chart as PNG">📥 Download</button>
+                    <label class="transparent-option">
+                        <input type="checkbox" id="transparentPerformance"> Transparent BG
+                    </label>
+                </div>
+                <canvas id="performanceChart"></canvas>
+                <div class="chart-info">
+                    <small>System performance indicators</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-preview">
+            <h3>📋 Raw Data Preview</h3>
+            <pre id="dataPreview">Click a button above to load and visualize data...</pre>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="test-filtering.js"></script>
+    <script src="test-export.js"></script>
+    <script src="quick-export-test.js"></script>
+    <script src="test-stock-fix.js"></script>
+    <script src="debug-stock.js"></script>
+
+    
+</body>
+</html>
